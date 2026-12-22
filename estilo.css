@@ -21,34 +21,34 @@ body {
 
 h1 {
     font-family: monospace;
-    font-size: clamp(1.4rem, 4vw, 2.2rem);
-    margin: 16px auto;
+    font-size: clamp(1.3rem, 4vw, 2.2rem);
+    margin: 0 0 12px;
     text-align: center;
 }
 
-/* === ENCABEZADO === */
-header,
-.header,
-.banner {
+/* === HEADER === */
+header {
     width: 100%;
     max-width: 1100px;
-    margin: 0 auto 12px;
-    padding: 0 6px;
+    margin: 0 auto 16px;
+    padding: 0 10px;
 }
 
-header img,
-header video,
-.header img,
-.header video,
-.banner img,
-.banner video {
+header a {
     display: block;
     width: 100%;
+}
+
+header img {
+    display: block;
+    width: 100% !important;
     max-width: 100%;
-    height: auto;
-    max-height: 260px;
-    object-fit: contain;
-    margin: 0 auto;
+    height: auto !important;
+    max-height: 320px;
+    object-fit: cover;
+    object-position: center 25%;
+    border: 6px solid #1d4ed8; /* Borde azul limpio, sin desbordar */
+    border-radius: 12px;
 }
 
 /* === BOTONES / REPRODUCTORES (5 COLUMNAS) === */
@@ -59,7 +59,7 @@ header video,
     width: 100%;
     max-width: 1100px;
     margin: 0 auto;
-    padding: 12px;
+    padding: 0 10px;
 }
 
 [class^="reproductor"] {
@@ -75,17 +75,26 @@ header video,
     text-align: center;
     overflow: hidden;
     overflow-wrap: anywhere;
+    cursor: pointer;
     border-style: solid;
     border-color: white;
     border-radius: 50% 20% / 10% 40%;
     border-width: thick;
 }
 
-[class^="reproductor"] img,
-[class^="reproductor"] audio,
-[class^="reproductor"] video {
-    max-width: 100%;
-    height: auto;
+[class^="reproductor"] img {
+    width: 100% !important;
+    max-width: 140px;
+    height: auto !important;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+[class^="reproductor"] h3,
+[class^="reproductor"] h4 {
+    margin: 6px 0 0;
+    font-size: clamp(0.75rem, 2.2vw, 1rem);
+    line-height: 1.15;
 }
 
 /* Colores individuales */
@@ -127,79 +136,56 @@ header video,
     color: white;
 }
 
-/* === PIE DE PÁGINA / REDES DE CELYS === */
-footer,
-.oh {
+/* === FOOTER / REDES DE CELYS === */
+footer {
     width: 100%;
     max-width: 1100px;
-    margin: 16px auto;
+    margin: 24px auto 32px;
+    padding: 0 10px;
+}
+
+.oh {
+    width: 100%;
     background-color: pink;
     border: 4px solid blueviolet;
-    padding: 12px;
+    padding: 14px;
     text-align: center;
 }
 
-footer .oh {
-    border: none;
-    padding: 0;
-    margin: 0;
-    background: transparent;
-}
-
-.oh h2,
-.oh h3,
-.oh p:first-child,
-footer h2,
-footer h3 {
-    margin: 0 0 10px;
-    text-align: center;
-    grid-column: 1 / -1;
-}
-
-.redes,
-.oh .redes,
-.oh > div:has(img),
-footer .redes {
+/* Sobrescribe .container SOLO dentro del footer para que sean 3 columnas iguales */
+footer .container {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
+    gap: 10px;
+    padding: 0;
     width: 100%;
-    align-items: stretch;
 }
 
-.redes img,
-.redes iframe,
-.oh img,
-.oh iframe,
-footer img,
-footer iframe {
-    width: 100%;
-    height: 110px;
-    object-fit: cover;
+footer .container a {
     display: block;
+    min-width: 0;
 }
 
-/* === AJUSTES MÓVIL === */
-@media screen and (max-width: 800px) {
-    header,
-    .header,
-    .banner {
-        padding: 0 6px;
-    }
+footer .container img {
+    display: block;
+    width: 100% !important;
+    height: 130px !important;
+    object-fit: cover;
+    border: 3px solid #1d4ed8;
+    border-radius: 6px;
+}
 
-    header img,
-    header video,
-    .header img,
-    .header video,
-    .banner img,
-    .banner video {
-        max-height: none;
+/* === MÓVIL === */
+@media screen and (max-width: 800px) {
+    header img {
+        max-height: 210px;
+        border-width: 4px;
     }
 
     .container {
         grid-template-columns: repeat(5, minmax(0, 1fr));
         gap: 6px;
-        padding: 6px;
+        padding: 0 6px;
     }
 
     [class^="reproductor"] {
@@ -207,29 +193,31 @@ footer iframe {
         padding: 4px;
         border-radius: 16px;
         border-width: 2px;
-        font-size: 0.72rem;
     }
 
-    footer,
+    [class^="reproductor"] img {
+        max-width: 100%;
+        border-radius: 6px;
+    }
+
+    [class^="reproductor"] h3,
+    [class^="reproductor"] h4 {
+        font-size: 0.62rem;
+    }
+
+    footer {
+        padding: 0 6px;
+    }
+
     .oh {
-        width: calc(100% - 12px);
-        margin: 12px auto;
-        padding: 8px;
+        padding: 10px;
     }
 
-    .redes,
-    .oh .redes,
-    .oh > div:has(img),
-    footer .redes {
+    footer .container {
         gap: 6px;
     }
 
-    .redes img,
-    .redes iframe,
-    .oh img,
-    .oh iframe,
-    footer img,
-    footer iframe {
-        height: 78px;
+    footer .container img {
+        height: 82px !important;
     }
 }
