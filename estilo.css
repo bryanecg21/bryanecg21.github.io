@@ -26,7 +26,7 @@ h1 {
     text-align: center;
 }
 
-/* === HEADER === */
+
 header {
     width: 100%;
     max-width: 1100px;
@@ -51,7 +51,7 @@ header img {
     border-radius: 12px;
 }
 
-/* === BOTONES / REPRODUCTORES (5 COLUMNAS) === */
+
 .container {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -97,7 +97,7 @@ header img {
     line-height: 1.15;
 }
 
-/* Colores individuales */
+
 .reproductor   { background-color: rgb(226, 105, 125); }
 .reproductor2  { background-color: aqua; }
 .reproductor3  { background-color: blueviolet; }
@@ -136,7 +136,7 @@ header img {
     color: white;
 }
 
-/* === FOOTER / REDES DE CELYS === */
+
 footer {
     width: 100%;
     max-width: 1100px;
@@ -152,7 +152,7 @@ footer {
     text-align: center;
 }
 
-/* Sobrescribe .container SOLO dentro del footer para que sean 3 columnas iguales */
+
 footer .container {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -175,7 +175,7 @@ footer .container img {
     border-radius: 6px;
 }
 
-/* === MÓVIL === */
+
 @media screen and (max-width: 800px) {
     header img {
         max-height: 210px;
